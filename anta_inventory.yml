@@ -1,0 +1,20 @@
+anta_inventory:
+  hosts:
+  - host: 10.0.0.1
+    name: hou-spine001
+    tags: ['fabric', 'spine0']
+  - host: 10.0.0.2
+    name: hou-spine002
+    tags: ['fabric', 'spine']
+  - host: 10.0.0.3
+    name: hou-leaf01a
+    tags: ['fabric', 'leaf']
+  - host: 10.0.0.4
+    name: hou-leaf01b
+    tags: ['fabric', 'leaf']
+  - host: 10.0.0.5
+    name: hou-leaf02a
+    tags: ['fabric', 'leaf']
+  - host: 10.0.0.6
+    name: hou-leaf02b
+    tags: ['fabric', 'leaf']

@@ -1,0 +1,19 @@
+---
+anta.tests.software:
+  - VerifyEOSVersion: # Verify if switches run either of EOS versions
+      versions: 
+        - 4.32.4M
+        - 4.32.1F
+  - VerifyTerminAttrVersion:
+      versions:
+        - v1.22.1
+
+anta.tests.system:
+  - VerifyUptime: # Verify if switch is up
+      minimum: 1
+
+anta.tests.mlag: #Verify Mlag Status
+  - VerifyMlagStatus:
+  - VerifyMlagInterfaces:
+  - VerifyMlagConfigSanity:
+

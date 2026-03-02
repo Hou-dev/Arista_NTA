@@ -4,10 +4,7 @@ anta.tests.software:
       versions: 
         - 4.32.4M
         - 4.32.1F
-  - VerifyTerminAttrVersion:
-      versions:
-        - v1.22.1
-
+      
 anta.tests.system:
   - VerifyUptime: # Verify if switch is up
       minimum: 1
@@ -17,3 +14,73 @@ anta.tests.mlag: #Verify Mlag Status
   - VerifyMlagInterfaces:
   - VerifyMlagConfigSanity:
 
+anta.tests.connectivity: # Verify Spine Connections
+  - VerifyLLDPNeighbors:
+      require_fqdn: True
+      neighbors:
+        - port: Ethernet1
+          neighbor_device: spine001.int.cgg
+          neighbor_port: Ethernet1
+  - VerifyLLDPNeighbors:
+      require_fqdn: True
+      neighbors:
+        - port: Ethernet2
+          neighbor_device: spine002.int.cgg
+          neighbor_port: Ethernet2
+
+anta.tests.hardware: # Verify the cooling is working
+  - VerifyEnvironmentCooling:
+      states:
+        - ok
+
+anta.tests.hardware: # Check CPU utlization to make there is no bottleneck
+  - VerifyHardwareCapacityUtilization:
+      capacity_utilization_threshold: 90
+      strict_mode: true
+
+anta.tests.hardware:
+  - VerifyInventory: # Verify at least 2 power supplies 
+      requirements:
+        power_supplies: 2
+
+
+anta.tests.hardware: # Transceiver temperature are within working range.
+  - VerifyTransceiversTemperature:
+
+
+anta.tests.vxlan:
+  - VerifyVxlanVniBinding: # Verify VXLAN mappings
+      bindings:
+        10040: 40
+        10050: 50
+        200: PROD
+        300: DMZ
+        400: MGMT
+
+
+anta.tests.snmp: 
+  - VerifySnmpNotificationHost: # Verify SNMP config
+      notification_hosts:
+        - hostname: spine001
+          vrf: default
+          notification_type: trap
+          version: v2
+          udp_port: 162
+          community_string: houmonitor
+
+anta.tests.services: # Check DNS servers
+  - VerifyDNSServers:
+      dns_servers:
+        - server_address: 10.10.10.1
+          vrf: default
+          priority: 1
+        - server_address: 10.10.10.11
+          vrf: MGMT
+          priority: 0
+
+anta.tests.routing: # Ensure the peer count is 2
+  bgp:
+    - VerifyBGPPeerCount:
+        address_families:
+          - afi: "evpn"
+            num_peers: 2

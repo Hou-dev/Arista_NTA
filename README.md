@@ -37,3 +37,7 @@ pip3 install --user ansible
 ```
 pip3 install anta
 ```
+
+## Results should be similar to below once ran.
+
+![Results](https://www.packetswitch.co.uk/content/images/size/w1000/2024/06/image-29.png)
